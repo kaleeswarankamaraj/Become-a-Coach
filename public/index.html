@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Be Your Own Coach First</title>
-<meta name="claude:search" content="Landing page for a 90-minute live online coaching webinar on Saturday 9 January 2027, priced at 99 rupees. Visitors read what happens in the session, who it is for and who teaches it, then choose who they want to coach and book a seat. Marigold and plum design with an illustration of two armchairs facing each other. Also known as a webinar registration page or sales page.">
+<meta name="claude:search" content="Landing page for a 90-minute live online coaching webinar on Saturday 9 January 2027, priced at 99 rupees. Visitors read what happens in the session, who it is for and who teaches it, then fill in a short registration form to book a seat. Marigold and plum design with an illustration of two armchairs facing each other. Also known as a webinar registration page or sales page.">
 <!-- Sample only: delete the next line when the page is final, so Google can list it. -->
 <meta name="robots" content="noindex">
 <meta name="description" content="A 90-minute live webinar with psychologist Kaleeswaran Kamaraj. Coach yourself through one real goal, then see how to do the same for others. Saturday, 9 January 2027. ₹99.">
@@ -103,6 +103,22 @@ legend{font-weight:600;padding:0;margin-bottom:10px}
 .ticket .btn{width:100%;background:var(--rose)}
 .ticket .btn:hover{background:var(--plum)}
 
+.ticket[hidden]{display:none}
+.field{display:grid;gap:6px}.field label{font-weight:600}
+.field input{width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--plum);border-radius:10px;background:#fff;color:var(--plum);font:17px Hind,sans-serif}
+.field input::placeholder{color:#6b5a7c}
+.field input[aria-invalid=true]{border-color:var(--rose);background:#fff4f7}
+.err{color:#ab0c40;font-weight:500;font-size:15px}.err:empty{display:none}
+.tick{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;cursor:pointer;font-size:16px;padding:4px 0}
+.tick input{width:24px;height:24px;margin:0;accent-color:var(--plum)}
+.trap{position:absolute;left:-9999px;width:1px;height:1px}
+.demo{background:var(--soft);border:2px dashed var(--rose);border-radius:10px;padding:10px 14px;font-size:15px;font-weight:500}
+.btn[disabled]{opacity:.6;cursor:wait}
+#thanks{scroll-margin-top:16px}#thanks h3{font-size:32px;overflow-wrap:anywhere}#thanks:focus{outline:0}
+.yes{width:64px;height:64px;fill:none;stroke:var(--rose);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.next{margin:0;padding-left:22px;display:grid;gap:6px}#sent{overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:6px 28px}
+.links>*{min-height:44px;display:inline-flex;align-items:center;padding:0;border:0;background:none;color:inherit;font:600 16px Hind,sans-serif;text-decoration:underline;cursor:pointer}
 details{border-bottom:1px solid #2b0a4540}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font:600 21px/1.25 "Anek Latin",Hind,sans-serif}
 details p{padding:0 0 20px}
@@ -378,9 +394,9 @@ details::details-content{height:0;overflow:clip;transition:height .3s,content-vi
  <div class="in">
   <div class="lead">
    <h2>Bring one goal. Leave with one step.</h2>
-   <p>Choose what brings you here, then book. Your answer helps Kalee shape the session around the people in it.</p>
+   <p>Fill in the short form to book. What you want to learn helps Kalee shape the session around the people in it.</p>
   </div>
-  <form class="ticket" id="form">
+  <form class="ticket" id="form" novalidate>
    <div class="price"><span class="big">₹99</span><span>for the full live session and worksheet</span></div>
    <dl>
     <dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="4.500" width="19" height="17" rx="1.500"/><path d="M2.500 10h19M7.500 2v5M16.500 2v5M8.500 15.500l2.300 2.300 4.500-4.500"/></svg>Date</dt><dd>Saturday, 9 January 2027</dd>
@@ -393,12 +409,34 @@ details::details-content{height:0;overflow:clip;transition:height .3s,content-vi
     <div class="pick">
      <label><input type="radio" name="who" id="who-self" value="myself">Myself</label>
      <label><input type="radio" name="who" id="who-others" value="others">Others</label>
-     <label><input type="radio" name="who" id="who-both" value="both myself and others" checked>Both</label>
+     <label><input type="radio" name="who" id="who-both" value="both" checked>Both</label>
     </div>
    </fieldset>
-   <a class="btn" id="pay" href="https://wa.me/919444324416" target="_blank" rel="noopener">Book my seat for ₹99</a>
-   <p class="under" id="how">This opens WhatsApp with your message ready. We will reply with the payment details and your Zoom link.</p>
+   <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="80" required aria-describedby="name-err"><p class="err" id="name-err"></p></div>
+   <div class="field"><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="98765 43210" required aria-describedby="phone-err"><p class="err" id="phone-err"></p></div>
+   <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="you@example.com" required aria-describedby="email-err"><p class="err" id="email-err"></p></div>
+   <label class="tick"><input type="checkbox" id="updates" name="updates"><span>Also tell me about KnowMind Universe coaching programmes (optional)</span></label>
+   <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <p class="err" id="form-err" role="alert"></p>
+   <button class="btn" id="send">Book my seat for ₹99</button>
+   <p class="under">We use your details to send your payment and Zoom links. To have them deleted, message us on WhatsApp.</p>
+   <p class="demo" data-demo>Preview: this form does not save or send anything yet.</p>
   </form>
+  <div class="ticket" id="thanks" tabindex="-1" hidden>
+   <svg class="yes" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M19 33l9 9 18-20"/></svg>
+   <h3 id="hello"></h3>
+   <p>One step left: pay ₹99 to confirm your seat.</p>
+   <a class="btn" id="pay" href="https://wa.me/919444324416" target="_blank" rel="noopener">Pay on WhatsApp</a>
+   <p class="under" id="how">This opens WhatsApp with your message ready. We will reply with the payment details.</p>
+   <ol class="next">
+    <li>Pay ₹99 to confirm your seat</li>
+    <li>Get your Zoom link on WhatsApp and by email</li>
+    <li>Come with one real, everyday goal in mind</li>
+   </ol>
+   <dl><dt>Date</dt><dd>Saturday, 9 January 2027</dd><dt>Time</dt><dd><span data-time class="tbc">Start time to be confirmed</span></dd><dt>Contact</dt><dd id="sent"></dd></dl>
+   <div class="links"><a id="cal" target="_blank" rel="noopener" href="#book">Add to Google Calendar</a><button type="button" id="edit">Change my details</button></div>
+   <p class="demo" data-demo>Preview: nothing was saved. This is what people will see after they register.</p>
+  </div>
  </div>
 </section>
 
@@ -433,7 +471,9 @@ details::details-content{height:0;overflow:clip;transition:height .3s,content-vi
     time: '11:00 AM to 12:30 PM IST',
     language: 'Tamil and English',
     refund: 'Yes. You get a full refund if you ask before the webinar starts.',
-    paymentLink: '',  // e.g. a Razorpay page. While empty, the button opens WhatsApp.
+    calendar: '20270109T053000Z/20270109T070000Z',  // the same start and end, in UTC
+    paymentLink: '',  // e.g. a Razorpay page. While empty, people pay through WhatsApp.
+    saveTo: '',       // where registrations are sent, e.g. '/api/register'. While empty, the form is only a preview.
     whatsapp: '919444324416',
   };
 
@@ -444,16 +484,70 @@ details::details-content{height:0;overflow:clip;transition:height .3s,content-vi
     }
   document.getElementById('sample').hidden = !SETTINGS.sample;
 
-  const pay = document.getElementById('pay'), form = document.getElementById('form');
-  const update = () => {
-    const who = form.elements.who.value;
-    pay.href = SETTINGS.paymentLink || `https://wa.me/${SETTINGS.whatsapp}?text=` + encodeURIComponent(
-      `Hi Kalee, I'd like to book a ₹99 seat for "Be Your Own Coach First" on Saturday, 9 January 2027. I want to learn to coach ${who}.`);
+  // Registration form
+  const $ = id => document.getElementById(id);
+  const form = $('form'), thanks = $('thanks'), send = $('send');
+  for (const el of document.querySelectorAll('[data-demo]')) el.hidden = !!SETTINGS.saveTo;
+
+  // Returns a number like +919876543210, or '' if it doesn't look right.
+  const cleanPhone = text => {
+    const plus = text.trim().startsWith('+'), d = text.replace(/\D/g, '');
+    if (plus) return d.length >= 8 && d.length <= 15 && (!d.startsWith('91') || /^91[6-9]\d{9}$/.test(d)) ? '+' + d : '';
+    const local = d.replace(/^(0|91)(?=\d{10}$)/, '');
+    return /^[6-9]\d{9}$/.test(local) ? '+91' + local : '';
   };
-  form.addEventListener('change', update);
-  form.addEventListener('submit', e => e.preventDefault());
-  update();
-  if (SETTINGS.paymentLink) document.getElementById('how').textContent = 'You will pay on a secure payment page.';
+  const checks = {
+    name: v => v.trim().length > 1 ? '' : 'Please enter your name.',
+    phone: v => cleanPhone(v) ? '' : 'Please enter a 10-digit mobile number. Outside India, start with + and your country code.',
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter an email like you@example.com.',
+  };
+  const check = id => {
+    const problem = checks[id]($(id).value);
+    $(id + '-err').textContent = problem;
+    $(id).setAttribute('aria-invalid', !!problem);
+    return !problem;
+  };
+  for (const id in checks) {
+    $(id).addEventListener('blur', () => { if ($(id).value) check(id); });
+    $(id).addEventListener('input', () => { if ($(id).getAttribute('aria-invalid') === 'true') check(id); });
+  }
+
+  const showThanks = p => {
+    $('hello').textContent = `Thank you, ${p.name}. You’re almost in.`;
+    $('sent').textContent = `${p.phone} and ${p.email}`;
+    $('pay').href = SETTINGS.paymentLink || `https://wa.me/${SETTINGS.whatsapp}?text=` + encodeURIComponent(
+      `Hi Kalee, I'm ${p.name}. I registered for "Be Your Own Coach First" on Saturday, 9 January 2027 and want to pay ₹99 for my seat.`);
+    $('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Be Your Own Coach First: live webinar') + '&dates=' + SETTINGS.calendar + '&details=' + encodeURIComponent('Live on Zoom with Kaleeswaran Kamaraj. Bring one real, everyday goal.');
+    form.hidden = true; thanks.hidden = false;
+    thanks.focus({preventScroll: true});
+    thanks.scrollIntoView({block: 'start'});
+    pop(thanks);
+  };
+  if (SETTINGS.paymentLink) {
+    $('pay').textContent = 'Pay ₹99 now';
+    $('how').textContent = 'You will pay on a secure payment page.';
+  }
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    $('form-err').textContent = '';
+    const bad = Object.keys(checks).filter(id => !check(id));
+    if (bad.length) return $(bad[0]).focus();
+    const person = {
+      name: $('name').value.trim(), phone: cleanPhone($('phone').value), email: $('email').value.trim().toLowerCase(),
+      coach: form.elements.who.value, updates: $('updates').checked, website: form.elements.website.value,
+    };
+    if (!SETTINGS.saveTo) return showThanks(person);
+    send.disabled = true; send.textContent = 'Booking…';
+    try {
+      const res = await fetch(SETTINGS.saveTo, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(person)});
+      if (!res.ok) throw new Error(res.status);
+      showThanks(person);
+    } catch {
+      $('form-err').textContent = 'Sorry, we could not save your booking. Please try again, or message us on WhatsApp at +91 94443 24416.';
+    }
+    send.disabled = false; send.textContent = 'Book my seat for ₹99';
+  });
+  $('edit').addEventListener('click', () => { thanks.hidden = true; form.hidden = false; $('name').focus(); });
 
   // Show the phone booking bar only when no other booking button is on screen.
   const bar = document.getElementById('bar');
