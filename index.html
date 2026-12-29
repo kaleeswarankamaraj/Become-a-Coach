@@ -168,7 +168,7 @@ details::details-content{height:0;overflow:clip;transition:height .3s,content-vi
 </head>
 <body>
 
-<div class="note" id="sample"><p>Sample for review. Details with a dashed underline are still to be confirmed.</p></div>
+<div class="note" id="sample"><p>Sample for review. Details with a dashed underline are examples.</p></div>
 
 <div class="hero">
  <header><b><img src="images/knowmind-mark.png" alt="" width="64" height="28">KnowMind Universe</b><a href="#book">Book a seat</a></header>
@@ -424,11 +424,13 @@ details::details-content{height:0;overflow:clip;transition:height .3s,content-vi
 
 <script>
 {
-  // Fill these in to finish the page. An empty value keeps its "to be confirmed" text.
+  // These are sample details. Put in the real ones, then set sample to false:
+  // that removes the "Sample for review" strip and the dashed underlines.
   const SETTINGS = {
-    time: '',         // e.g. '11:00 AM to 12:30 PM IST'
-    language: '',     // e.g. 'Tamil and English'
-    refund: '',       // e.g. 'Yes. Full refund if you ask before the webinar starts.'
+    sample: true,
+    time: '11:00 AM to 12:30 PM IST',
+    language: 'Tamil and English',
+    refund: 'Yes. You get a full refund if you ask before the webinar starts.',
     paymentLink: '',  // e.g. a Razorpay page. While empty, the button opens WhatsApp.
     whatsapp: '919444324416',
   };
@@ -436,8 +438,9 @@ details::details-content{height:0;overflow:clip;transition:height .3s,content-vi
   for (const key of ['time', 'language', 'refund'])
     if (SETTINGS[key]) for (const el of document.querySelectorAll(`[data-${key}]`)) {
       el.textContent = SETTINGS[key];
-      el.classList.remove('tbc');
+      el.classList.toggle('tbc', SETTINGS.sample);
     }
+  document.getElementById('sample').hidden = !SETTINGS.sample;
 
   const pay = document.getElementById('pay'), form = document.getElementById('form');
   const update = () => {
