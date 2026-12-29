@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@500;600;700&family=Hind:wght@400;500;600&display=swap">
 <style>
-:root{--sun:#ffb71b;--sun2:#f39a06;--plum:#2c0b30;--plum2:#451a49;--rose:#c9134f;--paper:#fff;--soft:#fff3d6}
+:root{--sun:#ffb71b;--sun2:#f39a06;--plum:#2b0a45;--rose:#c9134f;--paper:#fff;--soft:#fff3d6}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--plum);color-scheme:light;font:17px/1.55 Hind,system-ui,sans-serif;overflow-x:clip}
@@ -34,8 +34,8 @@ img,svg{max-width:100%;display:block}
 .note p{margin:auto;max-width:none}
 
 .hero{background:var(--sun);overflow:hidden}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px max(5vw,18px)}
-header b{font:600 21px "Anek Latin",Hind,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;padding:10px max(5vw,18px,calc((100vw - 1180px)/2))}
+header b{display:flex;align-items:center;gap:10px;font:600 21px "Anek Latin",Hind,sans-serif}
 header a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:end;gap:24px;padding-left:max(5vw,18px,calc((100vw - 1180px)/2))}
 .say{position:relative;z-index:1;padding:clamp(16px,3vw,48px) 0 clamp(40px,5vw,76px);display:grid;gap:22px;justify-items:start}
@@ -49,7 +49,7 @@ header a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .run li{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.15fr);gap:8px 28px;align-items:baseline;padding:20px 0;border-top:1px solid #ffffff38}
 .run .big{font-size:40px;font-weight:700;color:var(--sun)}
 .run small{font:500 16px Hind,sans-serif}
-.run p{color:#f1e3f2}
+.run p{color:#ece2f6}
 
 .ask{background:var(--soft)}
 .ask .in,.book .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
@@ -95,7 +95,7 @@ legend{font-weight:600;padding:0;margin-bottom:10px}
 .ticket .btn{width:100%;background:var(--rose)}
 .ticket .btn:hover{background:var(--plum)}
 
-details{border-bottom:1px solid #2c0b3040}
+details{border-bottom:1px solid #2b0a4540}
 summary{cursor:pointer;padding:18px 0;font:600 21px/1.25 "Anek Latin",Hind,sans-serif}
 details p{padding:0 0 20px}
 .faq{margin-top:28px;max-width:820px}
@@ -115,7 +115,8 @@ footer p{max-width:56ch}
  .run p{grid-column:2}
  .who,.me{grid-template-columns:minmax(0,1fr)}
  .say .btn{width:100%}
- .bar{display:block;position:fixed;z-index:5;inset:auto 0 0;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid #2c0b3030}
+ header a{display:none}
+ .bar{display:block;position:fixed;z-index:5;inset:auto 0 0;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid #2b0a4530}
  .bar .btn{width:100%;min-height:50px}
  .bar.off{display:none}
  footer{padding-bottom:104px}
@@ -128,44 +129,44 @@ footer p{max-width:56ch}
 <div class="note" id="sample"><p>Sample for review. Details with a dashed underline are still to be confirmed.</p></div>
 
 <div class="hero">
- <header><b>KnowMind Universe</b><a href="#book">Book a seat</a></header>
+ <header><b><img src="images/knowmind-mark.png" alt="" width="64" height="28">KnowMind Universe</b><a href="#book">Book a seat</a></header>
  <div class="split">
   <div class="say">
    <h1>Be your own coach first. Then coach others.</h1>
    <p>Thinking of becoming a coach? Start with the person you know best. In 90 live minutes, you will coach yourself through one real goal, then see how the same questions help someone else.</p>
    <div class="when"><span>Saturday, 9 January 2027</span><span data-time class="tbc">Start time to be confirmed</span><span>Live on Zoom</span></div>
-   <a class="btn" href="#book">Book my seat for ₹99</a>
+   <a class="btn" id="start" href="#book">Book my seat for ₹99</a>
    <p class="under">With psychologist and trainer Kaleeswaran Kamaraj</p>
   </div>
   <svg class="scene" viewBox="0 0 760 600" role="img" aria-label="Two matching armchairs facing each other under a lamp. One is labelled You, the other is labelled Also you.">
    <defs>
     <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0bd"/><stop offset="1" stop-color="#ffcf5c"/></linearGradient>
     <g id="chair">
-     <path d="M52 262l-8 62h13l15-62zM222 262l12 62h13l-6-62z" fill="#2c0b30"/>
+     <path d="M52 262l-8 62h13l15-62zM222 262l12 62h13l-6-62z" fill="#2b0a45"/>
      <path d="M34 28C38-6 96-10 104 24l26 150v92H58C42 266 36 256 34 240L20 96C18 70 30 60 34 28z" fill="var(--c)"/>
-     <path d="M34 28C38-6 96-10 104 24l5 28C98 24 60 18 52 48L40 262c-4-5-5-12-6-22L20 96C18 70 30 60 34 28z" fill="#2c0b30" opacity=".22"/>
+     <path d="M34 28C38-6 96-10 104 24l5 28C98 24 60 18 52 48L40 262c-4-5-5-12-6-22L20 96C18 70 30 60 34 28z" fill="#2b0a45" opacity=".22"/>
      <path d="M96 164h142c18 0 24 12 22 26l-4 22H96z" fill="var(--l)"/>
      <path d="M70 208h188v44c0 10-6 16-16 16H70z" fill="var(--c)"/>
      <path d="M62 136c0-20 14-28 34-28h118c20 0 30 10 30 24s-10 22-26 22h-94c-12 0-16 8-16 18v96H78c-10 0-14-6-14-16z" fill="var(--c)"/>
      <path d="M62 136c0-20 14-28 34-28h118c20 0 30 10 30 24 0 3 0 5-1 7-3-10-13-15-29-15H98c-20 0-30 8-30 28v110c-3-3-4-6-4-10z" fill="#fff" opacity=".28"/>
-     <path d="M108 172v96H78c-10 0-14-6-14-16v-30c14 14 30 8 44-50z" fill="#2c0b30" opacity=".18"/>
+     <path d="M108 172v96H78c-10 0-14-6-14-16v-30c14 14 30 8 44-50z" fill="#2b0a45" opacity=".18"/>
     </g>
    </defs>
    <path d="M380 116L96 512h568z" fill="url(#glow)" opacity=".75"/>
    <rect x="-3000" y="500" width="6000" height="100" fill="#f39a06"/>
    <ellipse cx="380" cy="532" rx="318" ry="40" fill="#c9134f"/>
    <ellipse cx="380" cy="529" rx="276" ry="30" fill="none" stroke="#ffb71b" stroke-width="5"/>
-   <path d="M380 0v72" stroke="#2c0b30" stroke-width="5"/>
-   <path d="M364 66h32l8 14c40 6 58 24 62 42H294c4-18 22-36 62-42z" fill="#2c0b30"/>
+   <path d="M380 0v72" stroke="#2b0a45" stroke-width="5"/>
+   <path d="M364 66h32l8 14c40 6 58 24 62 42H294c4-18 22-36 62-42z" fill="#2b0a45"/>
    <path d="M356 80c-32 6-48 20-54 34 24-16 40-22 70-26z" fill="#fff" opacity=".22"/>
    <ellipse cx="380" cy="122" rx="86" ry="9" fill="#fff6d8"/>
-   <g fill="#2c0b30" opacity=".28"><ellipse cx="208" cy="534" rx="122" ry="11"/><ellipse cx="552" cy="534" rx="122" ry="11"/><ellipse cx="380" cy="546" rx="52" ry="7"/></g>
-   <use href="#chair" transform="translate(66 210)" style="--c:#6b2a70;--l:#8d4492"/>
+   <g fill="#2b0a45" opacity=".28"><ellipse cx="208" cy="534" rx="122" ry="11"/><ellipse cx="552" cy="534" rx="122" ry="11"/><ellipse cx="380" cy="546" rx="52" ry="7"/></g>
+   <use href="#chair" transform="translate(66 210)" style="--c:#5b1a8b;--l:#7d3bb0"/>
    <use href="#chair" transform="translate(694 210) scale(-1 1)" style="--c:#fff8e6;--l:#ffe7ae"/>
-   <path d="M375 440h10v104h-10z" fill="#2c0b30"/><path d="M352 540h56v7h-56z" fill="#2c0b30"/>
-   <ellipse cx="380" cy="438" rx="56" ry="11" fill="#2c0b30"/><ellipse cx="380" cy="434" rx="56" ry="10" fill="#6b2a70"/>
-   <path d="M348 432l12-9h40l-8 9z" fill="#fff"/><path d="M348 432h44v3h-44z" fill="#d9c6da"/><path d="M388 420l20 10" stroke="#ffb71b" stroke-width="4" stroke-linecap="round"/>
-   <g fill="#2c0b30" text-anchor="middle"><text x="138" y="184">You</text><text x="622" y="184">Also you</text></g>
+   <path d="M375 440h10v104h-10z" fill="#2b0a45"/><path d="M352 540h56v7h-56z" fill="#2b0a45"/>
+   <ellipse cx="380" cy="438" rx="56" ry="11" fill="#2b0a45"/><ellipse cx="380" cy="434" rx="56" ry="10" fill="#5b1a8b"/>
+   <path d="M348 432l12-9h40l-8 9z" fill="#fff"/><path d="M348 432h44v3h-44z" fill="#d3c4e2"/><path d="M388 420l20 10" stroke="#ffb71b" stroke-width="4" stroke-linecap="round"/>
+   <g fill="#2b0a45" text-anchor="middle"><text x="138" y="184">You</text><text x="622" y="184">Also you</text></g>
   </svg>
  </div>
 </div>
@@ -217,7 +218,7 @@ footer p{max-width:56ch}
 <section class="band dark">
  <div class="in">
   <div class="me">
-   <div class="photo" id="photo"><span class="tbc">Kalee’s photo goes here</span></div>
+   <div class="photo" id="photo"><img src="images/kaleeswaran-kamaraj.jpg" alt="Kaleeswaran Kamaraj, smiling, in a purple blazer and white shirt" width="840" height="1050" loading="lazy"></div>
    <div class="bio">
     <h2>Your coach for the day: Kaleeswaran Kamaraj</h2>
     <p>Kalee is a psychologist, a trainer of trainers and the founder of KnowMind Universe in Chennai. The session brings psychology and coaching together, so you learn what to ask and also why a person gets stuck.</p>
@@ -330,10 +331,14 @@ footer p{max-width:56ch}
   update();
   if (SETTINGS.paymentLink) document.getElementById('how').textContent = 'You will pay on a secure payment page.';
 
-  // Hide the phone booking bar while the booking card is on screen.
+  // Show the phone booking bar only when no other booking button is on screen.
   const bar = document.getElementById('bar');
-  const watchBook = new IntersectionObserver(([e]) => bar.classList.toggle('off', e.isIntersecting));
-  watchBook.observe(document.getElementById('book'));
+  const seen = new Set();
+  const watchBook = new IntersectionObserver(entries => {
+    for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+    bar.classList.toggle('off', seen.size > 0);
+  });
+  for (const id of ['start', 'book']) watchBook.observe(document.getElementById(id));
 }
 </script>
 </body>
